@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic Light Monitor</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left">
+                <button id="mode-toggle" class="mode-btn">
+                    <span class="mode-icon">⚙️</span>
+                    <span class="mode-text">Switch to Manual</span>
+                </button>
+                <div id="mode-display" class="mode-status">SMART MODE</div>
+            </div>
+            <div class="navbar-center">
+                <h1 class="navbar-title">Smart Traffic Light Monitor</h1>
+            </div>
+            <div class="navbar-right">
+                <div class="system-status">
+                    <span class="status-indicator active"></span>
+                    <span class="status-text">System Online</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            <div class="traffic-section">
+                <div class="lanes-grid">
+                    <div class="lane" id="lane-A">
+                        <h2>Jalur A</h2>
+                        <div class="signal" id="signal-A">RED</div>
+                        <div class="time" id="time-A">0s</div>
+                        <div class="controls" id="controls-A" style="display: none;">
+                            <button class="control-btn green" data-lane="A" data-signal="GREEN">GREEN</button>
+                            <!-- <button class="control-btn yellow" data-lane="A" data-signal="YELLOW">YELLOW</button> -->
+                            <button class="control-btn red" data-lane="A" data-signal="RED">RED</button>
+                        </div>
+                    </div>
+                    <div class="lane" id="lane-B">
+                        <h2>Jalur B</h2>
+                        <div class="signal" id="signal-B">RED</div>
+                        <div class="time" id="time-B">0s</div>
+                        <div class="controls" id="controls-B" style="display: none;">
+                            <button class="control-btn green" data-lane="B" data-signal="GREEN">GREEN</button>
+                            <!-- <button class="control-btn yellow" data-lane="B" data-signal="YELLOW">YELLOW</button> -->
+                            <button class="control-btn red" data-lane="B" data-signal="RED">RED</button>
+                        </div>
+                    </div>
+                    <div class="lane" id="lane-C">
+                        <h2>Jalur C</h2>
+                        <div class="signal" id="signal-C">RED</div>
+                        <div class="time" id="time-C">0s</div>
+                        <div class="controls" id="controls-C" style="display: none;">
+                            <button class="control-btn green" data-lane="C" data-signal="GREEN">GREEN</button>
+                            <!-- <button class="control-btn yellow" data-lane="C" data-signal="YELLOW">YELLOW</button> -->
+                            <button class="control-btn red" data-lane="C" data-signal="RED">RED</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traffic Density Status Section -->
+                <div class="density-status-section">
+                    <h2 class="section-title">Status Keramaian Lalu Lintas</h2>
+                    <div class="density-grid">
+                        <div class="density-box" id="density-A">
+                            <div class="density-header">
+                                <h3>Jalur A</h3>
+                                <span class="density-icon">🚗</span>
+                            </div>
+                            <div class="density-info">
+                                <div class="density-level" id="density-level-A">Rendah</div>
+                                <div class="density-value" id="density-value-A">12 kendaraan</div>
+                            </div>
+                        </div>
+
+                        <div class="density-box" id="density-B">
+                            <div class="density-header">
+                                <h3>Jalur B</h3>
+                                <span class="density-icon">🚗</span>
+                            </div>
+                            <div class="density-info">
+                                <div class="density-level" id="density-level-B">Sedang</div>
+                                <div class="density-value" id="density-value-B">28 kendaraan</div>
+                                <!-- <div class="density-percentage" id="density-percentage-B">60%</div> -->
+                            </div>
+                        </div>
+
+                        <div class="density-box" id="density-C">
+                            <div class="density-header">
+                                <h3>Jalur C</h3>
+                                <span class="density-icon">🚗</span>
+                            </div>
+                            <div class="density-info">
+                                <div class="density-level" id="density-level-C">Tinggi</div>
+                                <div class="density-value" id="density-value-C">45 kendaraan</div>
+                                <!-- <div class="density-percentage" id="density-percentage-C">90%</div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="tab-container">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="live-log">Live Log</button>
+                        <button class="tab-button" data-tab="data-table">Data</button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="live-log" class="tab-panel active">
+                            <div id="logs-container"></div>
+                        </div>
+                        <div id="data-table" class="tab-panel">
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Waktu</th>
+                                            <th>Jalur A</th>
+                                            <th>Jalur B</th>
+                                            <th>Jalur C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="data-table-body">
+                                        <!-- Data will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/log.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/mode.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
